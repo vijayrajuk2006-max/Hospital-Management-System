@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Doctors | HMS</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+
+<div class="logo">
+
+<h2>🏥 HMS</h2>
+
+<p>Admin Panel</p>
+
+</div>
+
+
+
+<ul>
+
+
+<li>
+
+<a href="admin-dashboard.html">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+
+
+<li>
+
+<a href="patients.html">
+
+<i class="fa-solid fa-user-injured"></i>
+
+Patients
+
+</a>
+
+</li>
+
+
+
+
+<li class="active">
+
+<a href="doctors.html">
+
+<i class="fa-solid fa-user-doctor"></i>
+
+Doctors
+
+</a>
+
+</li>
+
+
+
+<li>
+
+<a href="appointments.html">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Appointments
+
+</a>
+
+</li>
+
+
+<li>
+<a href="prescriptions.html">
+<i class="fa-solid fa-file-prescription"></i>
+Prescriptions
+</a>
+</li>
+
+<li>
+
+<a href="billing.html">
+
+<i class="fa-solid fa-money-bill"></i>
+
+Billing
+
+</a>
+
+</li>
+
+
+</ul>
+
+<button class="logout-btn" onclick="logout()">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    Logout
+</button>
+
+
+</aside>
+
+
+
+
+
+
+
+<!-- MAIN -->
+
+
+<main class="main">
+
+
+
+<header class="header">
+
+
+<div>
+
+<h1>
+Doctor Management
+</h1>
+
+
+<p>
+Add and manage hospital doctors
+</p>
+
+
+</div>
+
+
+<div class="admin">
+
+<i class="fa-solid fa-user-shield"></i>
+
+Admin
+
+</div>
+
+
+</header>
+
+
+
+
+
+
+<!-- ADD DOCTOR -->
+
+
+<section class="recent">
+
+
+<h2>
+Add Doctor
+</h2>
+
+
+
+<form id="doctorForm">
+
+
+<input 
+type="text"
+id="fullName"
+placeholder="Doctor Name"
+required>
+
+
+
+<input
+type="text"
+id="specialization"
+placeholder="Specialization"
+required>
+
+
+
+<input
+type="number"
+id="experience"
+placeholder="Experience (Years)"
+required>
+
+
+
+<input
+type="text"
+id="phone"
+placeholder="Phone Number"
+required>
+
+
+
+<input
+type="email"
+id="email"
+placeholder="Email"
+required>
+
+
+
+<input
+type="text"
+id="department"
+placeholder="Department"
+required>
+
+
+
+<button type="submit">
+
+Add Doctor
+
+</button>
+
+
+
+</form>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- DOCTOR LIST -->
+
+
+<section class="recent">
+
+
+<h2>
+Doctor List
+</h2>
+
+
+
+<table>
+
+
+<thead>
+
+
+<tr>
+
+<th>Name</th>
+
+<th>Specialization</th>
+
+<th>Experience</th>
+
+<th>Phone</th>
+
+<th>Email</th>
+
+<th>Department</th>
+
+<th>Action</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody id="doctorTable">
+
+
+</tbody>
+
+
+</table>
+
+
+</section>
+
+
+
+
+
+
+</main>
+
+
+
+</div>
+
+
+
+<script src="js/doctors.js"></script>
+
+<script>
+
+const API = "http://localhost:5000/api";
+
+function getToken(){
+    return localStorage.getItem("token");
+}
+
+loadPatients();
+loadDoctors();
+loadAppointments();
+
+async function loadPatients(){
+
+    try{
+
+        const res = await fetch(`${API}/patients`,{
+            headers:{
+                Authorization:`Bearer ${getToken()}`
+            }
+        });
+
+        const data = await res.json();
+
+        const patient = document.getElementById("patient");
+
+        patient.innerHTML = '<option value="">Select Patient</option>';
+
+        data.patients.forEach(p=>{
+
+            patient.innerHTML += `
+            <option value="${p._id}">
+                ${p.fullName}
+            </option>
+            `;
+
+        });
+
+    }catch(err){
+
+        console.log(err);
+
+    }
+
+}
+
+function goBack(){
+
+window.location.href="admin-dashboard.html";
+
+}
+
+</script>
+
+
+</body>
+
+
+</html>

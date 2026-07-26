@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Billing | HMS</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+
+<div class="logo">
+
+<h2>🏥 HMS</h2>
+
+<p>Admin Panel</p>
+
+</div>
+
+
+
+
+<ul>
+
+
+<li>
+
+<a href="admin-dashboard.html">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+
+
+
+<li>
+
+<a href="patients.html">
+
+<i class="fa-solid fa-user-injured"></i>
+
+Patients
+
+</a>
+
+</li>
+
+
+
+
+<li>
+
+<a href="doctors.html">
+
+<i class="fa-solid fa-user-doctor"></i>
+
+Doctors
+
+</a>
+
+</li>
+
+
+
+
+<li>
+
+<a href="appointments.html">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Appointments
+
+</a>
+
+</li>
+
+
+<li>
+<a href="prescriptions.html">
+<i class="fa-solid fa-file-prescription"></i>
+Prescriptions
+</a>
+</li>
+
+
+<li class="active">
+
+<a href="billing.html">
+
+<i class="fa-solid fa-money-bill-wave"></i>
+
+Billing
+
+</a>
+
+</li>
+
+
+
+</ul>
+
+
+
+
+
+<button class="logout-btn" onclick="logout()">
+
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+
+</button>
+
+
+
+
+</aside>
+
+
+
+
+
+
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+
+
+
+
+<header class="header">
+
+
+<div>
+
+
+<h1>
+Billing Management
+</h1>
+
+
+<p>
+Manage hospital payments
+</p>
+
+
+</div>
+
+
+
+
+<div class="admin">
+
+<i class="fa-solid fa-user-shield"></i>
+
+Admin
+
+</div>
+
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<section class="cards">
+
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-file-invoice-dollar card-icon"></i>
+
+
+<h3>
+Total Bills
+</h3>
+
+
+<h2 id="billCount">
+0
+</h2>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-indian-rupee-sign card-icon"></i>
+
+
+<h3>
+Total Revenue
+</h3>
+
+
+<h2 id="revenueCount">
+₹0
+</h2>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+<section class="recent">
+
+
+<h2>
+Billing List
+</h2>
+
+
+
+<table>
+
+
+
+<thead>
+
+
+<tr>
+
+<th>Patient</th>
+
+<th>Amount</th>
+
+<th>Status</th>
+
+
+<section class="recent">
+
+<h2>➕ Add Bill</h2>
+
+<form id="billForm">
+
+<div class="row">
+
+<div class="form-group">
+<label>Select Patient</label>
+
+<select id="patient">
+<option value="">Select Patient</option>
+</select>
+
+</div>
+
+<div class="form-group">
+<label>Amount</label>
+
+<input
+type="number"
+id="amount"
+placeholder="Enter Amount">
+
+</div>
+
+</div>
+
+
+
+<div class="form-group">
+
+<label>Payment Status</label>
+
+<select id="paymentStatus">
+
+<option value="Pending">Pending</option>
+
+<option value="Paid">Paid</option>
+
+</select>
+
+</div>
+
+<button
+type="button"
+class="save-btn"
+onclick="saveBill()">
+
+💰 Save Bill
+
+</button>
+
+</form>
+
+</section>
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody id="billTable">
+
+
+</tbody>
+
+
+
+</table>
+
+
+
+</section>
+
+
+
+
+
+
+</main>
+
+
+
+
+</div>
+
+
+
+
+<script src="js/billing.js"></script>
+
+<script>
+function logout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+
+</html>

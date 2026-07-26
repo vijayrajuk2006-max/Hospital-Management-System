@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Patients | HMS</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Single Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <h2>🏥 HMS</h2>
+        <p>Admin Panel</p>
+      </div>
+
+      <ul>
+        <li>
+          <a href="admin-dashboard.html">
+            <i class="fa-solid fa-house"></i> Dashboard
+          </a>
+        </li>
+
+        <li class="active">
+          <a href="patients.html">
+            <i class="fa-solid fa-user-injured"></i> Patients
+          </a>
+        </li>
+
+        <li>
+          <a href="doctors.html">
+            <i class="fa-solid fa-user-doctor"></i> Doctors
+          </a>
+        </li>
+
+        <li>
+          <a href="appointments.html">
+            <i class="fa-solid fa-calendar-check"></i> Appointments
+          </a>
+        </li>
+
+
+        <li>
+<a href="prescriptions.html">
+<i class="fa-solid fa-file-prescription"></i>
+Prescriptions
+</a>
+</li>
+
+        <li>
+          <a href="billing.html">
+            <i class="fa-solid fa-money-bill-wave"></i> Billing
+          </a>
+        </li>
+      </ul>
+
+      <button class="logout-btn" onclick="logout()">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    Logout
+</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <header class="header">
+        <div>
+          <h1>Patient Management</h1>
+          <p>Add and manage patients</p>
+        </div>
+      </header>
+
+      <section class="recent">
+        <h2>Add Patient</h2>
+        <form id="patientForm">
+          <input type="text" id="fullName" placeholder="Patient Name" required>
+          <input type="number" id="age" placeholder="Age" required>
+          <select id="gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+          <input type="text" id="phone" placeholder="Phone" required>
+          <input type="text" id="disease" placeholder="Disease" required>
+          <input type="text" id="address" placeholder="Address" required>
+          <button type="submit">Add Patient</button>
+        </form>
+      </section>
+
+      <section class="recent">
+        <h2>Patient List</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Gender</th>
+              <th>Phone</th>
+              <th>Disease</th>
+              <th>Address</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="patientTable"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/patients.js"></script>
+
+  <script>
+function logout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    window.location.href = "index.html";
+}
+</script>
+
+
+</body>
+</html>

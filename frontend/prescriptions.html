@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Management | Hospital Management System</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>🏥 HMS</h2>
+            <p>Hospital Management System</p>
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="admin-dashboard.html">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="patients.html">
+                    <i class="fa-solid fa-user-injured"></i>
+                    Patients
+                </a>
+            </li>
+
+            <li>
+                <a href="doctors.html">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    Doctors
+                </a>
+            </li>
+
+            <li>
+                <a href="appointments.html">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    Appointments
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="prescriptions.html">
+                    <i class="fa-solid fa-file-prescription"></i>
+                    Prescriptions
+                </a>
+            </li>
+
+            <li>
+                <a href="billing.html">
+                    <i class="fa-solid fa-money-bill"></i>
+                    Billing
+                </a>
+            </li>
+
+        </ul>
+
+        <button class="logout-btn" onclick="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <div class="recent">
+
+            <h1>
+                <i class="fa-solid fa-capsules"></i>
+                Prescription Management
+            </h1>
+
+            <form id="prescriptionForm">
+
+    <!-- TOP ROW -->
+
+    <div class="row four-cols">
+
+        <div class="form-group">
+            <label>Select Patient</label>
+            <select id="patient">
+                <option value="">Select Patient</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Select Doctor</label>
+            <select id="doctor">
+                <option value="">Select Doctor</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Select Appointment</label>
+            <select id="appointment">
+                <option value="">Select Appointment</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Diagnosis</label>
+            <input
+                type="text"
+                id="diagnosis"
+                placeholder="Enter Diagnosis">
+        </div>
+
+    </div>
+
+
+    <!-- MEDICINE HEADER -->
+
+    <div class="medicine-header">
+
+        <h2>
+            <i class="fa-solid fa-pills"></i>
+            Medicines
+        </h2>
+
+        <button
+    type="button"
+    class="add-btn"
+    onclick="showMedicineRow()">
+
+            <i class="fa-solid fa-plus"></i>
+            Add Medicine
+
+        </button>
+
+    </div>
+
+
+    <!-- TABLE -->
+
+    <table class="medicine-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Medicine Name</th>
+                <th>Dosage</th>
+                <th>Duration</th>
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="medicineTableBody">
+
+            <tr id="emptyMedicineRow">
+
+                <td colspan="4">
+
+                    No medicines added.
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+
+    <!-- NOTES -->
+
+    <div class="form-group notes-box">
+
+        <label>Notes</label>
+
+        <textarea
+            id="notes"
+            rows="5"
+            placeholder="Enter Notes..."></textarea>
+
+    </div>
+
+
+    <!-- SAVE BUTTON -->
+
+    <div class="form-actions">
+
+        <button
+            type="button"
+            class="save-btn"
+            onclick="savePrescription()">
+
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            Save Prescription
+
+        </button>
+
+    </div>
+
+</form>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- ================= SCRIPTS ================= -->
+
+<script src="js/prescriptions.js"></script>
+
+<script>
+
+function logout(){
+
+    localStorage.removeItem("token");
+
+    alert("Logged out Successfully");
+
+    window.location.href = "login.html";
+
+}
+
+</script>
+
+</body>
+</html>

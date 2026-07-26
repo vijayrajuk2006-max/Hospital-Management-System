@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Management | Hospital Management System</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>🏥 HMS</h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="admin-dashboard.html">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="patients.html">
+                    <i class="fa-solid fa-user-injured"></i>
+                    Patients
+                </a>
+            </li>
+
+            <li>
+                <a href="doctors.html">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    Doctors
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="appointments.html">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    Appointments
+                </a>
+            </li>
+
+            <li>
+                <a href="prescriptions.html">
+                    <i class="fa-solid fa-file-prescription"></i>
+                    Prescriptions
+                </a>
+            </li>
+
+            <li>
+                <a href="billing.html">
+                    <i class="fa-solid fa-money-bill-wave"></i>
+                    Billing
+                </a>
+            </li>
+
+        </ul>
+
+        <button class="logout-btn" onclick="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main">
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <div>
+                <h1>Appointment Management</h1>
+                <p>Book and Manage Patient Appointments</p>
+            </div>
+
+            <div class="admin">
+                <i class="fa-solid fa-user-shield"></i>
+                Admin
+            </div>
+
+        </header>
+
+        <!-- Dashboard Card -->
+
+        <section class="cards">
+
+            <div class="card">
+
+                <i class="fa-solid fa-calendar-check card-icon"></i>
+
+                <h3>Total Appointments</h3>
+
+                <h2 id="appointmentCount">0</h2>
+
+            </div>
+
+        </section>
+
+        <!-- Appointment Form -->
+
+        <section class="recent">
+
+            <h2>Book Appointment</h2>
+
+            <form id="appointmentForm">
+
+                <select id="patient" required>
+                    <option value="">Select Patient</option>
+                </select>
+
+                <select id="doctor" required>
+                    <option value="">Select Doctor</option>
+                </select>
+
+                <input
+                    type="date"
+                    id="date"
+                    required>
+
+                <input
+                    type="time"
+                    id="time"
+                    required>
+
+                <input
+                    type="text"
+                    id="symptoms"
+                    placeholder="Symptoms (Optional)">
+
+                <button type="submit">
+                    Book Appointment
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Appointment Table -->
+
+        <section class="recent">
+
+            <h2>Appointment List</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Symptoms</th>
+                        <th>Status</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="appointmentTable">
+
+                    <!-- Loaded by appointments.js -->
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/appointments.js"></script>
+
+<script>
+
+function logout(){
+
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    window.location.href="index.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Patient Reports</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+}
+
+
+.container{
+
+    width:90%;
+    margin:20px auto;
+
+}
+
+
+h1{
+
+    text-align:center;
+    color:#2c3e50;
+
+}
+
+
+.top{
+
+    margin-bottom:20px;
+
+}
+
+
+select,input,button{
+
+    padding:10px;
+    font-size:15px;
+
+}
+
+
+button{
+
+    background:#3498db;
+    color:white;
+    border:none;
+    cursor:pointer;
+
+}
+
+
+
+.box{
+
+    background:white;
+    padding:20px;
+    margin-top:20px;
+    border-radius:10px;
+    box-shadow:0 3px 10px #ccc;
+
+}
+
+
+.row{
+
+    display:grid;
+    grid-template-columns:200px auto;
+    margin:12px;
+
+}
+
+
+.label{
+
+    font-weight:bold;
+
+}
+
+
+
+.back{
+
+    background:#34495e;
+    margin-bottom:20px;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<button class="back" onclick="goBack()">
+← Back to Dashboard
+</button>
+
+
+<h1>🏥 Patient reports</h1>
+
+
+
+<div class="top">
+
+
+<select id="patientSelect">
+
+<option value="">
+▼ Select Patient
+</option>
+
+
+</select>
+
+
+<button onclick="loadHistory()">
+Search
+</button>
+
+
+</div>
+
+
+
+
+<div class="box">
+
+
+<h2>Patient Details</h2>
+
+
+<div class="row">
+<div class="label">Name :</div>
+<div id="name"></div>
+</div>
+
+
+<div class="row">
+<div class="label">Age :</div>
+<div id="age"></div>
+</div>
+
+
+<div class="row">
+<div class="label">Gender :</div>
+<div id="gender"></div>
+</div>
+
+
+<div class="row">
+<div class="label">Phone :</div>
+<div id="phone"></div>
+</div>
+
+
+<div class="row">
+<div class="label">Disease :</div>
+<div id="disease"></div>
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="box">
+
+
+<h2>Doctor Details</h2>
+
+
+<div class="row">
+<div class="label">Doctor Name :</div>
+<div id="doctorName"></div>
+</div>
+
+
+<div class="row">
+<div class="label">Specialization :</div>
+<div id="specialization"></div>
+</div>
+
+
+<div class="row">
+<div class="label">Department :</div>
+<div id="department"></div>
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="box">
+
+
+<h2>Appointment Details</h2>
+
+
+<div class="row">
+<div class="label">Date :</div>
+<div id="date"></div>
+</div>
+
+
+<div class="row">
+<div class="label">Time :</div>
+<div id="time"></div>
+</div>
+
+
+<div class="row">
+<div class="label">Status :</div>
+<div id="status"></div>
+</div>
+
+
+<div class="row">
+<div class="label">Symptoms :</div>
+<div id="symptoms"></div>
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="box">
+
+
+<h2>Prescription</h2>
+
+
+<div class="row">
+<div class="label">Diagnosis :</div>
+<div id="diagnosis"></div>
+</div>
+
+
+<div class="row">
+<div class="label">Medicines :</div>
+<div id="medicines"></div>
+</div>
+
+
+<div class="row">
+<div class="label">Notes :</div>
+<div id="notes"></div>
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="box">
+
+
+<h2>Billing</h2>
+
+
+<div class="row">
+<div class="label">Amount :</div>
+<div id="amount"></div>
+</div>
+
+
+<div class="row">
+<div class="label">Payment Status :</div>
+<div id="payment"></div>
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+const API="http://localhost:5000/api";
+
+
+function token(){
+
+return localStorage.getItem("token");
+
+}
+
+
+
+
+// Load Patients Dropdown
+
+async function loadPatients(){
+
+
+let res=await fetch(`${API}/patients`,{
+
+headers:{
+Authorization:`Bearer ${token()}`
+}
+
+});
+
+
+let data=await res.json();
+
+
+let select=document.getElementById("patientSelect");
+
+
+data.patients.forEach(p=>{
+
+
+select.innerHTML += `
+
+<option value="${p._id}">
+${p.fullName}
+</option>
+
+`;
+
+
+});
+
+
+}
+
+
+loadPatients();
+
+
+
+
+
+
+async function loadHistory(){
+
+
+let id=document.getElementById("patientSelect").value;
+
+
+if(!id){
+
+alert("Select Patient");
+
+return;
+
+}
+
+
+
+// Patient
+
+let pRes=await fetch(`${API}/patients/${id}`,{
+
+headers:{
+Authorization:`Bearer ${token()}`
+}
+
+});
+
+
+let patient=await pRes.json();
+
+
+document.getElementById("name").innerHTML=patient.fullName;
+document.getElementById("age").innerHTML=patient.age;
+document.getElementById("gender").innerHTML=patient.gender;
+document.getElementById("phone").innerHTML=patient.phone;
+document.getElementById("disease").innerHTML=patient.disease;
+
+
+
+
+// Appointment
+
+let aRes=await fetch(`${API}/appointments/patient/${id}`,{
+
+headers:{
+Authorization:`Bearer ${token()}`
+}
+
+});
+
+
+let appointment=await aRes.json();
+
+
+
+document.getElementById("doctorName").innerHTML=
+appointment.doctor?.fullName || "";
+
+
+document.getElementById("specialization").innerHTML=
+appointment.doctor?.specialization || "";
+
+
+document.getElementById("department").innerHTML=
+appointment.doctor?.department || "";
+
+
+
+document.getElementById("date").innerHTML=
+appointment.appointmentDate || "";
+
+
+document.getElementById("time").innerHTML=
+appointment.appointmentTime || "";
+
+
+document.getElementById("status").innerHTML=
+appointment.status || "";
+
+
+document.getElementById("symptoms").innerHTML=
+appointment.symptoms || "";
+
+
+
+
+
+
+// Prescription
+
+let preRes=await fetch(`${API}/prescriptions/patient/${id}`,{
+
+headers:{
+Authorization:`Bearer ${token()}`
+}
+
+});
+
+
+let prescription=await preRes.json();
+
+
+
+document.getElementById("diagnosis").innerHTML=
+prescription.diagnosis || "";
+
+
+document.getElementById("medicines").innerHTML=
+prescription.medicines?.map(m=>m.name).join(", ") || "";
+
+
+document.getElementById("notes").innerHTML=
+prescription.notes || "";
+
+
+
+
+
+}
+
+
+
+
+function goBack(){
+
+window.location.href="admin-dashboard.html";
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>

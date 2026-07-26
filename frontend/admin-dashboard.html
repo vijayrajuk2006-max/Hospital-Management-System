@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hospital Management System | Admin Dashboard</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+<div class="logo">
+<h2>🏥 HMS</h2>
+<p>Admin Panel</p>
+</div>
+
+<ul>
+
+<li class="active">
+<a href="admin-dashboard.html">
+<i class="fa-solid fa-house"></i>
+Dashboard
+</a>
+</li>
+
+<li>
+<a href="patients.html">
+<i class="fa-solid fa-user-injured"></i>
+Patients
+</a>
+</li>
+
+<li>
+<a href="doctors.html">
+<i class="fa-solid fa-user-doctor"></i>
+Doctors
+</a>
+</li>
+
+<li>
+<a href="appointments.html">
+<i class="fa-solid fa-calendar-check"></i>
+Appointments
+</a>
+</li>
+
+<li>
+<a href="prescriptions.html">
+<i class="fa-solid fa-file-prescription"></i>
+Prescriptions
+</a>
+</li>
+
+<li>
+<a href="billing.html">
+<i class="fa-solid fa-money-bill-wave"></i>
+Billing
+</a>
+</li>
+
+</ul>
+
+<button class="logout-btn" onclick="logout()">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</button>
+
+</aside>
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+<header class="header">
+
+    <h1>Admin Dashboard</h1>
+
+
+    <div class="profile-menu">
+
+        <i class="fa-solid fa-user-circle"></i>
+
+        <span id="adminName">
+            Admin
+        </span>
+
+        <div class="dropdown">
+
+            <a href="admin-profile.html">
+                <i class="fa-solid fa-user"></i>
+                Profile
+            </a>
+
+
+            <a href="#" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero-banner">
+
+<div class="overlay">
+
+<div class="hero-content">
+
+<h1>Hospital Management System</h1>
+
+<p>
+Manage Patients, Doctors, Appointments,
+Billing, Prescriptions and Patient History
+from one dashboard.
+</p>
+
+<button class="logout-btn" onclick="viewPatientHistory()">
+<i class="fa-solid fa-clock-rotate-left"></i>
+View Patient History
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= DASHBOARD CARDS ================= -->
+
+<section class="cards">
+
+<div class="card">
+<i class="fa-solid fa-user-injured card-icon"></i>
+<h3>Total Patients</h3>
+<h2 id="patientCount">0</h2>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-user-doctor card-icon"></i>
+<h3>Total Doctors</h3>
+<h2 id="doctorCount">0</h2>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-calendar-check card-icon"></i>
+<h3>Appointments</h3>
+<h2 id="appointmentCount">0</h2>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-file-invoice-dollar card-icon"></i>
+<h3>Total Bills</h3>
+<h2 id="billCount">0</h2>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-file-prescription card-icon"></i>
+<h3>Total Prescriptions</h3>
+<h2 id="prescriptionCount">0</h2>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-indian-rupee-sign card-icon"></i>
+<h3>Total Revenue</h3>
+<h2 id="revenueCount">₹0</h2>
+</div>
+
+</section>
+
+
+</main>
+
+</div>
+
+<script src="js/dashboard.js"></script>
+
+<script>
+
+function viewPatientHistory() {
+    window.location.href = "patient-report.html";
+}
+
+function logout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
