@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Management System</title>
+
+<style>
+:root{
+  --primary:#2563eb;
+  --danger:#dc2626;
+  --success:#16a34a;
+  --light:#f3f4f6;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  background:var(--light);
+  padding:20px;
+}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+h2{
+  margin-bottom:20px;
+}
+
+/* Form */
+.form{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+  margin-bottom:20px;
+}
+
+input, select{
+  padding:10px;
+  border:1px solid #ddd;
+  border-radius:6px;
+}
+
+button{
+  padding:10px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.add-btn{
+  background:var(--primary);
+  color:white;
+}
+
+.delete-btn{
+  background:var(--danger);
+  color:white;
+}
+
+/* Search */
+.search{
+  margin-bottom:20px;
+}
+
+.search input{
+  width:100%;
+}
+
+/* Table */
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th, td{
+  border:1px solid #ddd;
+  padding:12px;
+  text-align:center;
+}
+
+th{
+  background:var(--primary);
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🏥 Hospital Management System</h2>
+
+<div class="form">
+
+<input type="text" id="patientName" placeholder="Patient Name">
+
+<input type="number" id="age" placeholder="Age">
+
+<select id="doctor">
+<option>Dr. Vijay</option>
+<option>Dr. Sreeja</option>
+<option>Dr. Mounika</option>
+</select>
+
+<input type="date" id="appointmentDate">
+
+<button class="add-btn" onclick="addPatient()">
+Add Patient
+</button>
+
+</div>
+
+<div class="search">
+<input type="text" id="search" placeholder="Search Patient..." onkeyup="searchPatients()">
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>Doctor</th>
+<th>Appointment</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="patientTable"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let patients =
+JSON.parse(localStorage.getItem("patients")) || [];
+
+function saveData(){
+localStorage.setItem(
+"patients",
+JSON.stringify(patients)
+);
+}
+
+function addPatient(){
+
+const name =
+document.getElementById("patientName").value;
+
+const age =
+document.getElementById("age").value;
+
+const doctor =
+document.getElementById("doctor").value;
+
+const appointment =
+document.getElementById("appointmentDate").value;
+
+if(!name || !age || !appointment) return;
+
+patients.push({
+name,
+age,
+doctor,
+appointment
+});
+
+saveData();
+renderPatients();
+
+document.getElementById("patientName").value="";
+document.getElementById("age").value="";
+document.getElementById("appointmentDate").value="";
+
+}
+
+function deletePatient(index){
+
+patients.splice(index,1);
+
+saveData();
+renderPatients();
+
+}
+
+function renderPatients(data = patients){
+
+const table =
+document.getElementById("patientTable");
+
+table.innerHTML="";
+
+data.forEach((patient,index)=>{
+
+table.innerHTML += `
+<tr>
+<td>${patient.name}</td>
+<td>${patient.age}</td>
+<td>${patient.doctor}</td>
+<td>${patient.appointment}</td>
+<td>
+<button class="delete-btn"
+onclick="deletePatient(${index})">
+Delete
+</button>
+</td>
+</tr>
+`;
+
+});
+
+}
+
+function searchPatients(){
+
+const keyword =
+document.getElementById("search").value.toLowerCase();
+
+const filtered =
+patients.filter(patient =>
+patient.name.toLowerCase().includes(keyword)
+);
+
+renderPatients(filtered);
+
+}
+
+renderPatients();
+
+</script>
+
+</body>
+</html>
